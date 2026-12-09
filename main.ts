@@ -39,9 +39,12 @@ if (
   posts === null ||
   !Array.isArray((posts as { posts?: unknown }).posts) ||
   ((posts as { posts: unknown[] }).posts.length < 1) ||
-  ((posts as { posts: unknown[] }).posts.length > 4)
+  ((posts as { posts: unknown[] }).posts.length > 4) ||
+  !((posts as { posts: unknown[] }).posts.every(
+    (u) => typeof u === 'string' && /^https:\/\/x\.com\/[^/]+\/status\/\d+$/.test(u),
+  ))
 ) {
-  console.error('POSTS.json must hold {"posts": [...]} with 1 to 4 X status URLs.');
+  console.error('POSTS.json must hold {"posts": [...]} with 1 to 4 https://x.com/<handle>/status/<id> URLs.');
   process.exit(1);
 }
 
